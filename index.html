@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070a16">
+  <meta name="description" content="رحلة صغيرة بين النجوم، لأجمل حكاية بدأت في 30 يناير 2024.">
+  <title>رحلتنا تحت النجوم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/counter.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/fireworks.js"></script>
+  <script defer src="js/stars.js"></script>
+  <script defer src="js/music.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <canvas id="ambient-stars" aria-hidden="true"></canvas>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <section class="opening scene" id="opening" aria-labelledby="opening-title">
+    <div class="opening-shade" aria-hidden="true"></div>
+    <header class="opening-brand">
+      <a href="#opening" class="brand-mark" aria-label="العودة إلى بداية الرحلة">
+        <span class="brand-symbol" aria-hidden="true">✧</span>
+        <span data-text="brand">رحلتنا تحت النجوم</span>
+      </a>
+      <span class="brand-date" dir="ltr">NEW YEAR · 2027</span>
+    </header>
+
+    <div class="moon-picture" id="moon-picture" aria-label="1">
+      <img class="configured-photo" id="moon-portrait" alt="" hidden>
+      <div class="photo-placeholder moon-placeholder" id="moon-placeholder">
+       
+      </div>
+      <span class="moon-rim" aria-hidden="true"></span>
+    </div>
+
+    <div class="opening-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span><span data-text="openingEyebrow">رسالة عبر المجرّة</span></p>
+      <h1 id="opening-title"><span data-text="openingTitle">إلى أجمل حكاية<br>في عمري</span></h1>
+      <p class="opening-description" data-text="openingSubtitle">في هذه الليلة، تركتُ لك بين النجوم شيئًا من قلبي.</p>
+      <button class="button button-gold opening-cta" id="begin-journey" type="button">
+        <span data-text="beginButton">اكتشف حكايتنا</span><span aria-hidden="true" class="button-arrow">←</span>
+      </button>
+    </div>
+    <div class="opening-bottom"><span class="scroll-orbit" aria-hidden="true"><i></i></span><span data-text="scrollHint">رحلة صغيرة تبدأ بخطوة</span></div>
+    
+  </section>
+
+  <section class="gate-overlay" id="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-hidden="true" hidden>
+    <div class="gate-backdrop"></div>
+    <div class="gate-card">
+      <span class="gate-star" aria-hidden="true">✧</span>
+      <p class="eyebrow"><span class="eyebrow-line"></span><span data-text="gateEyebrow">بوابة الذكرى</span></p>
+      <h2 id="gate-title" data-text="gateTitle">هناك شيء جميل ينتظرك...</h2>
+      <p class="gate-intro" data-text="gateSubtitle">اكتب التاريخ الذي بدأت فيه حكايتنا</p>
+      <div class="code-display" id="code-display" dir="ltr" aria-live="polite" aria-label="التاريخ الذي أدخلته">•• / •• / ••••</div>
+      <p class="gate-error" id="gate-feedback" aria-live="polite" role="status"></p>
+      <div class="keypad" id="keypad" aria-label="لوحة إدخال التاريخ">
+        <button type="button" data-digit="1">1</button><button type="button" data-digit="2">2</button><button type="button" data-digit="3">3</button>
+        <button type="button" data-digit="4">4</button><button type="button" data-digit="5">5</button><button type="button" data-digit="6">6</button>
+        <button type="button" data-digit="7">7</button><button type="button" data-digit="8">8</button><button type="button" data-digit="9">9</button>
+        <button type="button" class="keypad-action" data-action="clear" data-text="clearButton">مسح</button><button type="button" data-digit="0">0</button><button type="button" class="keypad-action" data-action="backspace" aria-label="حذف الرقم الأخير">⌫</button>
+      </div>
+      <button type="button" class="button button-gold gate-submit" id="check-code"><span data-text="unlockButton">افتح المفاجأة</span></button>
+      <button type="button" class="gate-back" id="back-to-moon" data-text="backButton">العودة إلى القمر</button>
+    </div>
+  </section>
+
+  <main id="journey" hidden>
+    <nav class="journey-nav" aria-label="التنقل بين أقسام الرحلة">
+      <div class="nav-links">
+      </div>
+    </nav>
+
+    <section class="greeting-section scene" id="greeting" aria-labelledby="greeting-date">
+      <div class="greeting-glow" aria-hidden="true"></div>
+      <p class="eyebrow"><span class="eyebrow-line"></span><span data-text="greetingEyebrow">فصل جديد من حكايتنا</span></p>
+      <p class="year-date" id="greeting-date" dir="ltr" data-text="newYearDate">01 JAN 2027</p>
+      <h2 class="greeting-title" data-text="greetingTitle">كل عام وأنت أجمل ما في أعوامي</h2>
+      <p class="greeting-message" id="greeting-message" aria-live="polite"></p>
+      <span class="greeting-caret" id="greeting-caret" aria-hidden="true"></span>
+      <a class="scroll-link" href="#beginnings"><span data-text="greetingScroll">تابع رحلتنا</span><span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="beginning-section content-section" id="beginnings" aria-labelledby="beginning-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span data-text="counterEyebrow">منذ أول حكاية</span></p>
+        <h2 id="beginning-title" data-text="counterTitle">من يوم <span dir="ltr">30 · 01 · 2024</span></h2>
+        <p data-text="counterIntro">والوقت يكتب لنا سطرًا جديدًا كل ثانية.</p>
+      </div>
+      <div class="counter-panel reveal" aria-label="مدة علاقتنا">
+        <div class="counter-cell"><span class="counter-value" id="years">0</span><span class="counter-label" data-text="yearsLabel">سنة</span></div>
+        <span class="counter-dot" aria-hidden="true">✧</span>
+        <div class="counter-cell"><span class="counter-value" id="months">0</span><span class="counter-label" data-text="monthsLabel">شهر</span></div>
+        <span class="counter-dot" aria-hidden="true">✧</span>
+        <div class="counter-cell"><span class="counter-value" id="days">0</span><span class="counter-label" data-text="daysLabel">يوم</span></div>
+        <span class="counter-divider" aria-hidden="true"></span>
+        <div class="counter-cell small-unit"><span class="counter-value" id="hours">00</span><span class="counter-label" data-text="hoursLabel">ساعة</span></div>
+        <span class="counter-separator" aria-hidden="true">:</span>
+        <div class="counter-cell small-unit"><span class="counter-value" id="minutes">00</span><span class="counter-label" data-text="minutesLabel">دقيقة</span></div>
+        <span class="counter-separator" aria-hidden="true">:</span>
+        <div class="counter-cell small-unit"><span class="counter-value" id="seconds">00</span><span class="counter-label" data-text="secondsLabel">ثانية</span></div>
+      </div>
+      <p class="counter-note reveal"><span aria-hidden="true">✦</span><span data-text="counterNote">كل ثانية معك، ذكرى أحبّ أن أعيشها من جديد.</span></p>
+    </section>
+
+    <section class="heart-section content-section" id="heart" aria-labelledby="heart-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span data-text="heartEyebrow">خيطٌ من نور</span></p>
+        <h2 id="heart-title" data-text="heartTitle">كل نجمة حكاية</h2>
+        <p data-text="heartIntro">المس النجوم واحدةً تلو الأخرى، ودع الحكاية تكتمل.</p>
+      </div>
+      <div class="heart-progress" aria-label="تقدم رسم القلب">
+        <span id="heart-progress-label" data-text="heartProgress">النجمة الأولى تنتظر لمستك</span>
+        <span id="heart-progress-count" dir="ltr">0 / 16</span>
+      </div>
+      <div class="heart-stage reveal">
+        <div class="heart-aura" aria-hidden="true"></div>
+        <svg id="heart-svg" viewBox="0 0 320 300" role="img" aria-label="قلب من النجوم التفاعلية، ابدء بالنجمة اللامعة">
+          <defs>
+            <filter id="star-glow" x="-250%" y="-250%" width="600%" height="600%"><feGaussianBlur stdDeviation="3.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <polyline id="heart-trail" points="" aria-hidden="true"></polyline>
+          <g id="star-nodes"></g>
+        </svg>
+        <div class="heart-photo" id="heart-photo" hidden>
+          <img class="configured-photo" id="heart-portrait" alt="" hidden>
+          <span class="photo-placeholder heart-placeholder" id="heart-placeholder"><span aria-hidden="true">✧</span><small data-text="heartPhotoPlaceholder"></small></span>
+        </div>
+      </div>
+      <div class="star-message-wrap" aria-live="polite" aria-atomic="true">
+        <span class="message-star" aria-hidden="true">✧</span>
+        <p id="star-message" data-text="starHint">اختار النجمة التي تلمع أكثر</p>
+      </div>
+      <div class="heart-complete" id="heart-complete" hidden>
+        <p data-text="finalMessage">تدري إني أحبك؟ ❤️</p>
+        <span data-text="finalSubtext">وكل ما في قلبي يعرف ذلك.</span>
+      </div>
+    </section>
+
+    <section class="song-section content-section" id="song" aria-labelledby="song-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span data-text="songEyebrow">لحنٌ يشبهنا</span></p>
+        <h2 id="song-title" data-text="songHeading">أغنية لك</h2>
+        <p data-text="songIntro">حين تكون الأغنية جاهزة، ستدور هذه الأسطوانة لأجلك.</p>
+      </div>
+      <div class="record-layout reveal">
+        <div class="record-wrap">
+          <div class="record" id="record-disc" aria-label="أسطوانة موسيقى">
+            <span class="record-grooves" aria-hidden="true"></span>
+            <span class="record-label" id="record-label"><img id="song-cover" alt="غلاف الأغنية" hidden><span class="record-placeholder" id="cover-placeholder" aria-hidden="true">✦</span></span>
+            <span class="record-hole" aria-hidden="true"></span>
+          </div>
+          <span class="record-arm" aria-hidden="true"></span>
+        </div>
+        <div class="song-details">
+          <span class="song-kicker" data-text="songKicker">مساحة لصوتٍ نحبّه</span>
+          <h3 id="song-name">أغنيتنا</h3>
+          <p id="song-artist" class="song-artist">أضيفي اسم الأغنية والفنان من ملف الإعدادات</p>
+          <button type="button" class="button button-gold song-start" id="song-start"><span data-text="playButton">اضغطي هنا</span><span aria-hidden="true">♫</span></button>
+          <div class="audio-controls" aria-label="التحكم في الأغنية">
+            <button type="button" id="song-pause" class="audio-control" disabled><span aria-hidden="true">Ⅱ</span><span data-text="pauseButton">إيقاف مؤقت</span></button>
+            <button type="button" id="song-resume" class="audio-control" disabled><span aria-hidden="true">▶</span><span data-text="resumeButton">استكمال</span></button>
+          </div>
+          <p class="song-status" id="song-status" role="status" aria-live="polite" data-text="songStatus">لن يبدأ الصوت إلا عندما تضغطن.</p>
+          <audio id="love-song" preload="none"></audio>
+        </div>
+      </div>
+    </section>
+
+    <section class="letter-section content-section" id="letter" aria-labelledby="letter-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span data-text="letterEyebrow">كلمات من القلب</span></p>
+        <h2 id="letter-title" data-text="letterTitle">رسالة لك، يا حبي</h2>
+        <p data-text="letterIntro">كلمات صغيرة لك، محاطة بقبلاتٍ من قلبي.</p>
+      </div>
+      <article class="letter-card reveal" aria-label="رسالة حب مزينة بقبلات حمراء">
+        <div class="kiss-border" aria-hidden="true">
+          <span><img class="kiss-stamp" src="a/1000194253-cutout.png" alt=""></span>
+          <span><img class="kiss-stamp" src="a/1000194253-cutout.png" alt=""></span>
+          <span><img class="kiss-stamp" src="a/1000194253-cutout.png" alt=""></span>
+          <span><img class="kiss-stamp" src="a/1000194253-cutout.png" alt=""></span>
+          <span><img class="kiss-stamp" src="a/1000194253-cutout.png" alt=""></span>
+          <span><img class="kiss-stamp" src="a/1000194253-cutout.png" alt=""></span>
+          <span><img class="kiss-stamp" src="a/1000194253-cutout.png" alt=""></span>
+          <span><img class="kiss-stamp" src="a/1000194253-cutout.png" alt=""></span>
+          <span><img class="kiss-stamp" src="a/1000194253-cutout.png" alt=""></span>
+          <span><img class="kiss-stamp" src="a/1000194253-cutout.png" alt=""></span>
+        </div>
+        <div class="letter-paper">
+          <span class="letter-seal" aria-hidden="true">♡</span>
+          <p class="letter-message" data-text="closingMessage">حبيبي، كل عام وأنت النعمة الأجمل في أيامي. أحب وجودك بقربي، وأتمنى أن تجمعنا أعوام كثيرة من الفرح والطمأنينة. لك في قلبي مكان لا يشبهه مكان، وأحبك أكثر مع كل يوم جديد.</p>
+          <p class="letter-signature" data-text="closingSignature">لكَ من قلبي كل الحب ❤️</p>
+        </div>
+      </article>
+    </section>
+
+    <footer class="site-footer"><span class="footer-star" aria-hidden="true">✧</span><a href="#opening" data-text="backTop">إلى بداية الرحلة ↑</a></footer>
+  </main>
+
+  <script>
+    // Keep the browser's default anchor behavior accessible when scripts fail.
+  </script>
+</body>
+</html>
